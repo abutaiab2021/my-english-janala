@@ -54,15 +54,11 @@
                     </div>
                     <ul tabindex="-1"
                         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                        <li><a>Item 1</a></li>
-                        <li>
-                            <a>Parent</a>
-                            <ul class="p-2">
-                                <li><a>Submenu 1</a></li>
-                                <li><a>Submenu 2</a></li>
-                            </ul>
+                        <li><a class=""><i class="fa-solid fa-circle-question"></i>FAQ</a>
                         </li>
-                        <li><a>Item 3</a></li>
+                        <li><a class=""><i class="fa-solid fa-book-open"></i>Learn</a></li>
+                        <li><a class=""><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+                        </li>
                     </ul>
                 </div>
                 <a class="btn btn-ghost text-xl">
@@ -73,16 +69,41 @@
             </div>
             <div class="navbar-end hidden lg:flex ">
                 <ul class="menu menu-horizontal px-1 space-x-2">
-                    <li><a class="btn btn-outline btn-primary"><img src="assets/fa-circle-question.png" alt="">FAQ</a>
+                    <li><a class="btn btn-outline btn-primary"><i class="fa-solid fa-circle-question"></i>FAQ</a>
                     </li>
-                    <li><a class="btn btn-outline btn-primary"><img src="assets/fa-book-open.png" alt="">Learn</a></li>
-                    <li><a class="btn btn-outline btn-primary"><img src="assets/fa-arrow-right-from-bracket.png"
-                                alt="">Logout</a></li>
+                    <li><a class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Learn</a></li>
+                    <li><a class="btn btn-outline btn-primary"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+                    </li>
                 </ul>
             </div>
         </div>
     </header>
-    <!-- end -->
+
+    <!-- banner -->
+    <section class="w-11/12 mx-auto flex flex-col-reverse md:flex-row gap-10 justify-between py-5 items-center ">
+        <div class="content flex-1 text-center md:text-left">
+            <h2 class="text-5xl font-bold mb-10">
+                <span class="text-sky-400">English</span>
+                <span> is Easy !!</span>
+            </h2>
+            <p class="bangla-font  font-semibold mb-10">
+                আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা <br> আপনার দক্ষতা বাড়াতে চান, আমাদের
+                Interactive Lessons আপনাকে নিয়ে <br> যাবে অন্য একটি Level এ
+            </p>
+            <!-- login form -->
+            <div class="bg-base-100 max-w-[320px] mx-auto md:mx-0">
+                <fieldset class="fieldset">
+                    <input type="text" class="input" placeholder="Enter Your Name" />
+                    <input type="password" class="input" placeholder="Enter Your Password" />
+                    <button class="btn btn-primary w-4/12 mt-4">Get Started</button>
+                </fieldset>
+            </div>
+        </div>
+        <div class="image flex-1">
+            <img src="assets/hero-student.png" alt="">
+        </div>
+    </section>
+
 </body>
 
 <footer>
