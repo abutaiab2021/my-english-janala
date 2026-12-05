@@ -1,83 +1,159 @@
+
+// ==========================================
+// 1. Load All Lessons
+// ==========================================
+
 const loadLessons = () => {
-    fetch("https://openapi.programming-hero.com/api/levels/all")//promise korte lessons response dibe
-        .then(res => res.json())//promise korse vai ami tomke json level divo
+    fetch("https://openapi.programming-hero.com/api/levels/all")
+        .then(res => res.json())
         .then(json => {
-            dispalyLessons(json.data);
-        })
+            displayLessons(json.data);
+        });
 };
 
+
+// ==========================================
+// 2. Remove Active Class
+// ==========================================
+
+const removeActive = () => {
+    const lessonButtons = document.querySelectorAll(".lesson-btn");
+    // console.log(lessonButtons);
+
+    lessonButtons.forEach(btn => {
+        console.log(btn);
+        btn.classList.remove("active");
+
+    });
+};
+
+
+// ==========================================
+// 3. Load Words by Lesson ID
+// ==========================================
+
 const loadLevelWord = (id) => {
-    const url = `https://openapi.programming-hero.com/api/level/${id}`
+    const url = `https://openapi.programming-hero.com/api/level/${id}`;
+
     fetch(url)
         .then(res => res.json())
-        .then(json => displayLevelWord(json.data));
-}
+        .then(json => {
 
-// {
-//     "id": 1,
-//     "level": 1,
-//     "word": "Apple",
-//     "meaning": "আপেল",
-//      "pronunciation": "অ্যাপল"
-// }
+            // Remove active class from all buttons
+            removeActive();
+
+            // Add active class to clicked button
+            const clickedButton = document.getElementById(`lesson-btn-${id}`);
+            clickedButton.classList.add("active");
+            // console.log(clickedButton);
+
+            // Display lesson words
+            displayLevelWord(json.data);
+        });
+};
+
+
+// ==========================================
+// 4. Display Lesson Words
+// ==========================================
 
 const displayLevelWord = (words) => {
-    // 1. get the container & empty
+
+    // 1. Get the container and clear previous content
     const wordContainer = document.getElementById("word-container");
     wordContainer.innerHTML = "";
 
+    // 2. Check if words are available
     if (words.length === 0) {
-        // alert("no word detekted");
         wordContainer.innerHTML = `
-        <div class=" text-center col-span-full py-10 space-y-6 font-bangla">
-            <img class="mx-auto" src="./assets/alert-error.png" alt="">
-            <p class="font-semibold">আপনি এখনো কোন Lesson Select করেন নি</p>
-            <h2 class="text-4xl font-bold">একটি Lesson Select করুন।</h2>
-        </div>
-        `
+            <div class="text-center col-span-full py-10 space-y-6 font-bangla">
+                <img class="mx-auto" src="./assets/alert-error.png" alt="">
+                <p class="font-semibold">আপনি এখনো কোন Lesson Select করেন নি</p>
+                <h2 class="text-4xl font-bold">একটি Lesson Select করুন।</h2>
+            </div>
+        `;
         return;
     }
 
-    // 2. get into every word
+    // 3. Loop through every word
     for (const word of words) {
-        // console.log(word);
-        // 3. create element
+
+        // 4. Create a new card
         const card = document.createElement("div");
+
         card.innerHTML = `
             <div class="bg-white text-center py-10 px-5 rounded-xl shadow-sm space-y-3">
-                <h2 class="text-4xl font-bold">${word.word ? word.word : "শব্দ পাওয়া যায় নি"}</h2>
-                <p class="text-2xl font-medium">Meaning /Pronounciation</p>
-                <div class="text-2xl font-semibold font-bangla">"${word.meaning ? word.meaning : "অর্থ পাওয়া যায় নি"} / ${word.pronunciation ? word.pronunciation : "উচ্চারন পাওয়া যায় নি"}"</div>
+
+                <h2 class="text-4xl font-bold">
+                    ${word.word ? word.word : "শব্দ পাওয়া যায় নি"}
+                </h2>
+
+                <p class="text-2xl font-medium">
+                    Meaning /Pronounciation
+                </p>
+
+                <div class="text-2xl font-semibold font-bangla">
+                    "${word.meaning ? word.meaning : "অর্থ পাওয়া যায় নি"}
+                    / ${word.pronunciation ? word.pronunciation : "উচ্চারন পাওয়া যায় নি"}"
+                </div>
+
                 <div class="flex justify-between items-center">
-                <button onclick="my_modal_5.showModal()" class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-circle-info"></i></button>
-                <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-volume"></i></button>
+
+                    <button
+                        onclick="my_modal_5.showModal()"
+                        class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"
+                    >
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+
+                    <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]">
+                        <i class="fa-solid fa-volume"></i>
+                    </button>
+
                 </div>
             </div>
         `;
-        // console.log(card);
-        // 4.append child into container
+
+        // 5. Append card to container
         wordContainer.appendChild(card);
     }
-}
+};
 
-const dispalyLessons = (lessons) => {
-    // 1. get the container & empty
+
+// ==========================================
+// 5. Display All Lessons
+// ==========================================
+
+const displayLessons = (lessons) => {
+
+    // 1. Get the container and clear previous content
     const levelContainer = document.getElementById("level-container");
     levelContainer.innerHTML = "";
 
-    // 2. get into every lessons
+    // 2. Loop through every lesson
     lessons.forEach(lesson => {
-        // 3. create element
-        const btnDiv = document.createElement("div");
-        btnDiv.innerHTML = `
-            <button onclick="loadLevelWord(${lesson.level_no})" class="btn btn-outline btn-primary">
-            <i class="fa-solid fa-book-open"></i>Lesson -${lesson.level_no}
-            </button>
-        `
-        // 4.append into container
-        levelContainer.append(btnDiv);
-    })
-}
 
-// call load function
+        // 3. Create a new button container
+        const btnDiv = document.createElement("div");
+
+        btnDiv.innerHTML = `
+            <button
+                id="lesson-btn-${lesson.level_no}"
+                onclick="loadLevelWord(${lesson.level_no})"
+                class="btn btn-outline btn-primary lesson-btn">
+                <i class="fa-solid fa-book-open"></i>
+                Lesson - ${lesson.level_no}
+            </button>
+        `;
+
+        // 4. Append button to container
+        levelContainer.append(btnDiv);
+    });
+};
+
+
+// ==========================================
+// 6. Call Load Function
+// ==========================================
+
 loadLessons();
