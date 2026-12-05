@@ -64,15 +64,18 @@
                 <a class="btn btn-ghost text-xl">
                     <span class="text-lg font-bold">English</span>
                     <img src="assets/logo.png" alt="">
-                    <span class="bangla-font text-lg font-semibold">জানালা</span>
+                    <span class="font-bangla text-lg font-semibold">জানালা</span>
                 </a>
             </div>
             <div class="navbar-end hidden lg:flex ">
                 <ul class="menu menu-horizontal px-1 space-x-2">
-                    <li><a class="btn btn-outline btn-primary"><i class="fa-solid fa-circle-question"></i>FAQ</a>
+                    <li><a href="#" class="btn btn-outline btn-primary"><i
+                                class="fa-solid fa-circle-question"></i>FAQ</a>
                     </li>
-                    <li><a class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Learn</a></li>
-                    <li><a class="btn btn-outline btn-primary"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+                    <li><a href="#" class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Learn</a>
+                    </li>
+                    <li><a href="#" class="btn btn-outline btn-primary"><i
+                                class="fa-solid fa-right-from-bracket"></i>Logout</a>
                     </li>
                 </ul>
             </div>
@@ -86,7 +89,7 @@
                 <span class="text-sky-400">English</span>
                 <span> is Easy !!</span>
             </h2>
-            <p class="bangla-font  font-semibold mb-10">
+            <p class="font-bangla  font-semibold mb-10">
                 আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা <br> আপনার দক্ষতা বাড়াতে চান, আমাদের
                 Interactive Lessons আপনাকে নিয়ে <br> যাবে অন্য একটি Level এ
             </p>
@@ -104,9 +107,44 @@
         </div>
     </section>
 
-</body>
+    <!-- learn vocabularies section -->
+    <section>
+        <h2 class="text-5xl font-bold mb-10 text-center">
+            <span class="text-sky-400">Let's</span>
+            <span> Learn Vocabularies</span>
+        </h2>
+        <div id="level-container" class="flex gap-5 flex-wrap justify-center mb-10">
 
-<footer>
-</footer>
+        </div>
+    </section>
+
+    <!-- word container -->
+    <section id="word-container" class="bg-gray-100  max-w-11/12 mx-auto p-10 my-10 grid grid-cols-3 gap-5">
+        <div class=" text-center col-span-full py-10 space-y-6 font-bangla">
+            <img class="mx-auto" src="assets/alert-error.png" alt="">
+            <p class="font-semibold">আপনি এখনো কোন Lesson Select করেন নি</p>
+            <h2 class="text-4xl font-bold">একটি Lesson Select করুন।</h2>
+        </div>
+    </section>
+
+    <!-- Open the modal using ID.showModal() method -->
+    <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
+    <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <h3 class="text-lg font-bold">Hello!</h3>
+            <p class="py-4">Press ESC key or click the button below to close</p>
+            <div class="modal-action">
+                <form method="dialog">
+                    <!-- if there is a button in form, it will close the modal -->
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+
+    <!-- all script file connection -->
+    <script src="script/index.js"></script>
+</body>
 
 </html>
