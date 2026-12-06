@@ -1,7 +1,7 @@
-
 const createElements = (arr) => {
-    console.log(arr);
-}
+  const htmlElements = arr.map((el) => `<span class="btn">${el}</span>`);
+  console.log(htmlElements.join(" "));
+};
 
-const synoNmae = ["helo", "hi", "hero"];
-createElements(synoNmae);
+const synonyms = ["helo", "hi", "hero"];
+createElements(synonyms);
