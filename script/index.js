@@ -21,7 +21,7 @@ const removeActive = () => {
     // console.log(lessonButtons);
 
     lessonButtons.forEach(btn => {
-        console.log(btn);
+        // console.log(btn);
         btn.classList.remove("active");
 
     });
@@ -52,6 +52,44 @@ const loadLevelWord = (id) => {
         });
 };
 
+// ============================================
+// 7.load word detail
+// ============================================
+const loadWordDetail = async (id) => {
+    const url = `https://openapi.programming-hero.com/api/word/${id}`;
+    const res = await fetch(url);
+    const details = await res.json();
+    displayDetails(details.data);
+}
+
+
+// ==========================================
+// 8. Display word detail
+// ==========================================
+const displayDetails = (word) => {
+    // console.log(word);
+    const detailsBox = document.getElementById("details-container");
+    detailsBox.innerHTML = `
+    <div class="class">
+        <h2 class="text-3xl font-bold">${word.word} (<i class="fa-solid fa-microphone-lines"></i> : ${word.pronunciation})</h2>
+    </div>
+    <div class="class">
+        <h2 class="text-xl font-bold">Meaning</h2>
+        <p>${word.meaning}</p>
+    </div>
+    <div class="class">
+        <h2 class="text-xl font-bold">Example</h2>
+        <p>${word.sentence}</p>
+    </div>
+    <div class="class">
+        <h2 class="text-xl font-bold">সমার্থক শব্দ গুলো</h2>
+        <span class="btn">syn1</span>
+        <span class="btn">syn1</span>
+        <span class="btn">syn1</span>
+    </div>
+    `;
+    document.getElementById("word_modal").showModal();
+}
 
 // ==========================================
 // 4. Display Lesson Words
@@ -100,7 +138,7 @@ const displayLevelWord = (words) => {
                 <div class="flex justify-between items-center">
 
                     <button
-                        onclick="my_modal_5.showModal()"
+                        onclick="loadWordDetail(${word.id})"
                         class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"
                     >
                         <i class="fa-solid fa-circle-info"></i>
